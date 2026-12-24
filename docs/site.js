@@ -172,7 +172,7 @@ if (window.gsap && !reduce.matches) {
   reveal.observe(q("#install"));
 }
 if (window.gsap)
-  import("./model.js")
+  import("./model.js?v=2")
     .then((m) => m.mount(moveTab, reduce))
     .catch((err) => {
       console.warn("Static illustration active.", err);

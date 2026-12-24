@@ -94,11 +94,9 @@ const glass = `
     float window = exp(-abs(r.x+.60+r.y*.33)*22.)*smoothstep(-.55,.05,r.y);
     col += vec3(.75,.76,.86)*(window*.8+light(r,vec3(-.38,.6,.73),32.)*.68
              +light(r,vec3(.83,.21,-.44),13.)*.7+light(r,vec3(.06,-.88,.47),65.)*.6);
-    col += vec3(.055,.22,.27)*pow(1.-abs(r.y+.38),10.)*open;
+    col += vec3(.055,.22,.27)*pow(max(0.,1.-abs(r.y+.38)),10.)*open;
     col = mix(col,vec3(.24,.65,1.),pow(rim,1.8)*.69);
     col = mix(col,vec3(.95,1.,1.),pow(rim,5.)*.95);
-    float bevel = 1.-smoothstep(.0,.015,min(abs(P.y+.155),min(abs(P.y-.145),abs(P.y-.445))));
-    col += vec3(.27,.43,.55)*bevel;
     float highlight = exp(-abs(V.y - sheen + V.x*.2)*22.);
     col += vec3(.3,.52,.63)*highlight;
     float sparkle=fract(sin(dot(floor(gl_FragCoord.xy),vec2(9.15,47.04)))*4752.);
