@@ -1,5 +1,5 @@
 <div align="center">
-<img src="docs/brain.png" width="260" alt="Blue point cloud illustration of a brain">
+<img src="docs/glass.webp" width="260" alt="Glass brain illustration">
 <h1>ScanFuzz</h1>
 <p><strong>Does every segmentation mask still point to the right CT slice?</strong></p>
 
@@ -49,4 +49,4 @@ A mismatch warrants investigation. Deliberate UID remapping or frame reordering 
 
 Run `python -m pip install .` and `python acceptance.py` from a checkout. See the [contribution guide](CONTRIBUTING.md) for the seven command checks and project layout.
 
-Created by Ayaan Rustagi with AI-assisted development. The website illustration is generated artwork, separate from the synthetic DICOM fixtures.
+Created by Ayaan Rustagi with AI-assisted development. The interactive model and generated fallback illustration are separate from the synthetic DICOM fixtures. See [design and model credits](DESIGN.md).
