@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scanfuzz-interop"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Offline synthetic CT and segmentation round-trip checks"
+dependencies = ["dicomweb-client==0.62.0","pydicom==3.0.2","numpy==2.5.5","requests==2.34.2"]
+
+[project.scripts]
+scanfuzz = "scanfuzz.cli:main"
+
+[tool.setuptools.package-data]
+scanfuzz = ["cases/odd-multi-frame/*.dcm"]
