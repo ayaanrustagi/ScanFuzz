@@ -45,3 +45,4 @@ scanfuzz = ["cases/odd-multi-frame/*.dcm"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["evaluation"] # Kept as it was when the results were recorded.

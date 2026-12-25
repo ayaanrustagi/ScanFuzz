@@ -56,9 +56,9 @@ The demo uses the DICOMweb store, search and retrieve services [[3](#references)
 
 The code is in [`tests/test_scanfuzz.py`](tests/test_scanfuzz.py), and [every run is public](https://github.com/ayaanrustagi/ScanFuzz/actions/workflows/check.yml).
 
-**A real archive.** The same kind of three-slice study was sent to [Dicoogle 3.6.0](https://github.com/bioinformatics-ua/dicoogle/releases/tag/3.6.0), an open source archive, on one local computer. Identifiers, pixels and all three links came back correct. That run used DICOM C-STORE and a [separate script](https://github.com/ayaanrustagi/ITK/tree/scanfuzz-synthetic-fixtures/ScanFuzz-fixtures/dicoogle), which is published with its steps.
+**A real archive.** The same kind of three-slice study was sent to [Dicoogle 3.6.0](https://github.com/bioinformatics-ua/dicoogle/releases/tag/3.6.0), an open source archive, on one local computer. Identifiers, pixels and all three links came back correct. That run used DICOM C-STORE and a [separate script](evaluation/dicoogle), which is included with its steps.
 
-**Related work upstream.** ITK, an open medical imaging toolkit, returned 255 for the marked pixels of a one-bit mask. My change adds a setting that returns 1 and leaves the default as it was. It was merged in November 2026 ([pull request 7175](https://github.com/InsightSoftwareConsortium/ITK/pull/7175)).
+**Related work upstream.** ITK, an open medical imaging toolkit, returned 255 for the marked pixels of a one-bit mask. My change adds a setting that returns 1 and leaves the default as it was. It was merged in November 2026 ([pull request 7175](https://github.com/InsightSoftwareConsortium/ITK/pull/7175)). [`evaluation/cross-reader`](evaluation/cross-reader) compares ITK's readers with pydicom, using that change.
 
 ## Run it
 
@@ -98,7 +98,10 @@ Every command prints one line of JSON. It exits with 0 on a match and 1 on anyth
 | [`scanfuzz/loopback.py`](scanfuzz/loopback.py) | The temporary server used by the demo |
 | [`scanfuzz/cases/`](scanfuzz/cases) | The four DICOM test files |
 | [`tests/`](tests) | The seven tests |
+| [`evaluation/`](evaluation) | Earlier work: first test files, reader comparison and Dicoogle scripts |
 | [`site-src/`](site-src) | Source of the [website](https://ayaanrustagi.github.io/ScanFuzz/), which is built into `docs/` |
+
+The `evaluation/` folder was made in November and December 2026 on [a branch of my ITK copy](https://github.com/ayaanrustagi/ITK/tree/scanfuzz-synthetic-fixtures/ScanFuzz-fixtures). It was copied here later with its original commit dates.
 
 To report a problem or add a test, see the [contribution guide](CONTRIBUTING.md).
 
