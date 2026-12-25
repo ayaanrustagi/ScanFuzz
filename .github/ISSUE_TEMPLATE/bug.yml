@@ -1,0 +1,16 @@
+name: Bug in ScanFuzz or its website
+description: Something is broken or confusing
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      description: Commands you ran, or the browser and screen size for a website problem
+    validations:
+      required: true

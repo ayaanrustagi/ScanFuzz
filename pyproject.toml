@@ -1,16 +1,47 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "scanfuzz-interop"
 version = "0.1.0"
+description = "Checks that segmentation masks still point to the right CT slice after a DICOM archive round trip"
+readme = "README.md"
 requires-python = ">=3.12"
-description = "Offline synthetic CT and segmentation round-trip checks"
-dependencies = ["dicomweb-client==0.62.0","pydicom==3.0.2","numpy==2.5.5","requests==2.34.2"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ayaan Rustagi" }]
+keywords = ["dicom", "dicomweb", "segmentation", "medical-imaging", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "dicomweb-client==0.62.0",
+  "numpy==2.5.5",
+  "pydicom==3.0.2",
+  "requests==2.34.2",
+]
 
 [project.scripts]
 scanfuzz = "scanfuzz.cli:main"
 
+[project.urls]
+Homepage = "https://ayaanrustagi.github.io/ScanFuzz/"
+Source = "https://github.com/ayaanrustagi/ScanFuzz"
+Issues = "https://github.com/ayaanrustagi/ScanFuzz/issues"
+Changelog = "https://github.com/ayaanrustagi/ScanFuzz/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["scanfuzz"]
+
 [tool.setuptools.package-data]
 scanfuzz = ["cases/odd-multi-frame/*.dcm"]
+
+[tool.ruff]
+line-length = 100

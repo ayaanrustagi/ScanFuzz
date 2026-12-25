@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use ScanFuzz in your work, please cite it.
+type: software
+title: ScanFuzz
+abstract: A test that checks whether segmentation masks still point to the right CT slice after a DICOM archive round trip.
+authors:
+  - given-names: Ayaan
+    family-names: Rustagi
+version: 0.1.0
+date-released: 2026-12-24
+license: MIT
+repository-code: https://github.com/ayaanrustagi/ScanFuzz
+url: https://ayaanrustagi.github.io/ScanFuzz/

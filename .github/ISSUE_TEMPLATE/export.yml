@@ -1,0 +1,39 @@
+name: Archive mismatch
+description: An archive gave the made-up files back changed
+title: "[Archive] "
+body:
+  - type: markdown
+    attributes:
+      value: Use the bundled made-up files only. Never attach patient data, passwords or private logs.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: ScanFuzz, Python, operating system and archive
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: How the four files went in and came out
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of scanfuzz verify
+      description: Remove folder names that show who you are
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: intended
+    attributes:
+      label: Does the archive change UIDs or reorder frames on purpose?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true

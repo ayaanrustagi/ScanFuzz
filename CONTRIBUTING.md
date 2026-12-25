@@ -1,23 +1,30 @@
 # Contributing to ScanFuzz
 
-Start with a small, reproducible example using the bundled synthetic data. Please keep patient files, identifiers, credentials and private server logs out of issues and pull requests.
+Thanks for helping. Please keep patient files, identifiers, passwords and private server logs out of issues and pull requests. The bundled made-up files are enough to show most problems.
 
-## Local checks
+## Set up
 
-Use Python 3.12 in an isolated environment with the environment activated.
+You need Python 3.12 or newer, in a fresh environment.
 
 ```sh
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install .
-python acceptance.py
+python -m unittest discover -s tests -v
 ```
 
-The script exercises the installed CLI from a temporary directory. Expect three successes (demo, fixture creation, unchanged export) and four intentional failures (overwrite attempt, swapped references, changed pixel, missing file). The script itself should exit successfully.
+The seven tests run the installed command. Three runs have to pass, and four have to fail because something was damaged on purpose.
 
-## Where changes belong
+## Where things are
 
-- Comparator and expected identifiers live in `scanfuzz/check.py`.
-- Command parsing and offline exports live in `scanfuzz/cli.py`.
-- The loopback simulation lives in `scanfuzz/test_local.py`.
-- The website's source is in `site-src/`, and its readme explains how to run it. Don't edit `docs/` by hand, because the build replaces it.
+- `scanfuzz/check.py` compares files and holds the rules.
+- `scanfuzz/cli.py` reads the command line and the exported folder.
+- `scanfuzz/loopback.py` is the temporary server the demo uses.
+- `.github/images/figure.py` draws the readme figure from the test files.
+- `site-src/` is the website. Its [readme](site-src/README.md) explains how to run it. Don't edit `docs/` by hand, because the build replaces it.
 
-For a proposed check, describe what should pass and what should fail. Include a synthetic positive example and a negative control. Explain any assumptions about ordering, encoding or UIDs. Keep automated tests local and avoid live service dependencies.
+## Adding a check
+
+Say what should pass and what should fail, and include one made-up example of each. Mention anything you assume about order, encoding or UIDs. Tests have to run without the internet.
+
+Run `ruff format` and `ruff check` before you open a pull request.

@@ -1,53 +1,83 @@
-"""Local interoperability checks for the four bundled objects."""
+"""Check that segmentation masks still point to the right CT slice after storage."""
+
 import argparse
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from shutil import copytree
-import sys
-from .check import dicom, require, run
+from tempfile import TemporaryDirectory
 
-CASES = Path(__file__).parent / 'cases/odd-multi-frame'
+import pydicom
 
-class Export:
-    """Read-only adapter. Storage and indexing are outside this comparison."""
+from .check import CASE, Mismatch, compare, load_case, require, round_trip
+
+
+class ExportFolder:
+    """Lets compare() read four exported files as if they came from an archive."""
+
     def __init__(self, folder):
-        paths = list(folder.glob('*.dcm'))
-        require(len(paths)==4, 'Expected exactly four .dcm files in the export directory')
-        objects = [dicom.dcmread(p) for p in paths]
-        self.by_uid = {d.SOPInstanceUID:d for d in objects}
-        require(len(self.by_uid)==4, 'Duplicate instance UID')
+        paths = list(folder.glob("*.dcm"))
+        require(len(paths) == 4, "Expected exactly four .dcm files in the export directory")
+        self.files = {d.SOPInstanceUID: d for d in map(pydicom.dcmread, paths)}
+        require(len(self.files) == 4, "Duplicate instance UID")
 
     def retrieve_instance(self, study, series, uid):
-        require(uid in self.by_uid, 'Missing expected instance '+str(uid))
-        return self.by_uid[uid]
+        require(uid in self.files, f"Missing expected instance {uid}")
+        return self.files[uid]
+
+
+def demo():
+    """Pass a clean round trip twice, and prove that swapped links are caught."""
+    # Imported here because the other commands don't need the DICOMweb client.
+    from dicomweb_client.api import DICOMfileClient
+
+    from .loopback import loopback_archive
+
+    with loopback_archive() as client:
+        round_trip(client)
+    with TemporaryDirectory() as folder:
+        round_trip(DICOMfileClient(Path(folder).as_uri()))
+    with loopback_archive(swap_sources=True) as client:
+        try:
+            round_trip(client)
+        except Mismatch as mismatch:
+            require(str(mismatch) == "frame source mismatch", f"wrong failure: {mismatch}")
+        else:
+            raise Mismatch("swapped references were not detected")
+    return "Loopback and disk checks passed. Swapped references detected."
+
+
+def fixtures(folder):
+    copytree(CASE, folder)
+    return "Copied four synthetic DICOM files"
+
+
+def verify(folder):
+    compare(ExportFolder(folder), load_case())
+    return "Matched identifiers, decoded pixels and three source references"
+
+
+def parse_arguments():
+    parser = argparse.ArgumentParser(prog="scanfuzz", description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("demo", help="run the check on this computer, with no archive needed")
+    make = commands.add_parser("fixtures", help="copy the four synthetic files to a new folder")
+    make.add_argument("folder", type=Path)
+    read = commands.add_parser("verify", help="compare four exported files with the originals")
+    read.add_argument("folder", type=Path)
+    return parser.parse_args()
+
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest='action',required=True)
-    sub.add_parser('demo',help='Run temporary local archive and swapped-reference tests')
-    for cmd,help_text in [('fixtures','Copy synthetic files to a new directory'),
-                          ('verify','Check four exported synthetic files offline')]:
-        sub.add_parser(cmd,help=help_text).add_argument('folder',type=Path)
-    args = parser.parse_args()
+    """Print one line of JSON. Return 0 for a match and 1 for anything else."""
+    args = parse_arguments()
+    actions = {
+        "demo": demo,
+        "fixtures": lambda: fixtures(args.folder),
+        "verify": lambda: verify(args.folder),
+    }
     try:
-        if args.action=='fixtures':
-            copytree(CASES,args.folder)
-            detail = 'Copied four synthetic DICOM files'
-        elif args.action=='verify':
-            from .check import compare, fixtures
-            compare(Export(args.folder), fixtures())
-            detail = 'Matched identifiers, decoded pixels and three source references'
-        else:
-            from .test_local import TestArchive
-            from dicomweb_client.api import DICOMfileClient
-            TestArchive('test_roundtrip').test_roundtrip()
-            TestArchive('test_wrong_slice').test_wrong_slice()
-            with TemporaryDirectory() as tmp:
-                run(DICOMfileClient(Path(tmp).as_uri()))
-            detail = 'Loopback and disk checks passed. Swapped references detected.'
-    except Exception as exc:
-        print(json.dumps(dict(action=args.action,passed=False,error=str(exc))))
-        return 1
-    print(json.dumps(dict(action=args.action,passed=True,detail=detail)))
-    return 0
+        result = {"action": args.action, "passed": True, "detail": actions[args.action]()}
+    except Exception as error:  # noqa: BLE001 - scripts need JSON for every kind of failure
+        result = {"action": args.action, "passed": False, "error": str(error)}
+    print(json.dumps(result))
+    return 0 if result["passed"] else 1
