@@ -1,0 +1,22 @@
+{
+  "name": "scanfuzz-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/*.test.mjs",
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "check": "node tools/check.mjs",
+    "film": "node tools/film.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hubot-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

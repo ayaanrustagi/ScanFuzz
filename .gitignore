@@ -1,6 +1,13 @@
-dist/
-build/
-*.egg-info/
+# Python
 __pycache__/
+*.egg-info/
 .venv/
+build/
+.ruff_cache/
+dist/
+
+# Website
+node_modules/
+.preview/
+
 .DS_Store

@@ -1,5 +1,5 @@
 <div align="center">
-<img src="docs/glass.webp" width="260" alt="Glass brain illustration">
+<img src="docs/art/share.jpg" width="640" alt="A scanner ring around a glowing brain scan, in front of the word ScanFuzz">
 <h1>ScanFuzz</h1>
 <p><strong>Does every segmentation mask still point to the right CT slice?</strong></p>
 
@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/ayaanrustagi/ScanFuzz?color=3876ef)](https://github.com/ayaanrustagi/ScanFuzz/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.12-3876ef)
 
-[Interactive demo](https://ayaanrustagi.github.io/ScanFuzz/#demo) · [Quick start](#quick-start) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/ayaanrustagi/ScanFuzz/issues/new/choose)
+[Interactive demo](https://ayaanrustagi.github.io/ScanFuzz/#swap) · [Quick start](#quick-start) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/ayaanrustagi/ScanFuzz/issues/new/choose)
 </div>
 
 ScanFuzz compares a synthetic CT series and its segmentation before and after storage. Two frame references can trade places while every pixel stays identical. The included demo simulates that mistake and checks that the comparison catches it.

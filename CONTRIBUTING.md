@@ -18,6 +18,6 @@ The script exercises the installed CLI from a temporary directory. Expect three 
 - Comparator and expected identifiers live in `scanfuzz/check.py`.
 - Command parsing and offline exports live in `scanfuzz/cli.py`.
 - The loopback simulation lives in `scanfuzz/test_local.py`.
-- Static website files live in `docs/`. Preview with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`.
+- The website's source is in `site-src/`, and its readme explains how to run it. Don't edit `docs/` by hand, because the build replaces it.
 
 For a proposed check, describe what should pass and what should fail. Include a synthetic positive example and a negative control. Explain any assumptions about ordering, encoding or UIDs. Keep automated tests local and avoid live service dependencies.

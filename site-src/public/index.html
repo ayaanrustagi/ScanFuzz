@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080313" />
+    <title>ScanFuzz | Catch the mask on the wrong scan slice</title>
+    <meta name="description" content="A free test for software that stores medical scans. It checks that every mask still points to its own slice after the files are saved and sent back." />
+    <link rel="canonical" href="https://ayaanrustagi.github.io/ScanFuzz/" />
+    <meta property="og:title" content="ScanFuzz | Catch the mask on the wrong scan slice" />
+    <meta property="og:description" content="A free test for software that stores medical scans." />
+    <meta property="og:image" content="https://ayaanrustagi.github.io/ScanFuzz/art/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="art/mark.svg" />
+    <link rel="preload" href="art/wide.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="art/scan.bin" as="fetch" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <header class="bar">
+      <a class="brand" href="#top"><img src="art/mark.svg" alt="" width="34" height="34" />ScanFuzz</a>
+      <nav aria-label="Main">
+        <a href="#swap">The bug</a>
+        <a href="#proof">Results</a>
+        <a class="key-link" href="https://github.com/ayaanrustagi/ScanFuzz">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <h1 class="word" id="word" aria-label="ScanFuzz"><span aria-hidden="true">SCAN</span><span aria-hidden="true">FUZZ</span></h1>
+        <div class="dock dock-hero" data-dock="hero"></div>
+        <div class="hands" id="hands" aria-hidden="true"></div>
+        <div class="foot">
+          <div class="pitch">
+            <p class="big">Catches the mask that landed on the wrong slice.</p>
+            <p>A free test for software that stores medical scans.</p>
+          </div>
+          <div class="scales">
+            <p>Move up and down to scan</p>
+            <div id="scales" role="group" aria-label="Colour of the scan"></div>
+          </div>
+          <div class="acts">
+            <a class="slab-btn" href="#run">Run it</a>
+            <a class="slab-btn slab-btn--quiet" href="#swap">See it break</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="swap" data-beat="0">
+        <div class="stick">
+          <div class="dock dock-deck" data-dock="deck"></div>
+          <div class="say">
+            <div class="beats">
+              <div class="beat on"><h2>A scan is a stack of slices.</h2><p>Often hundreds in real life. Five here.</p></div>
+              <div class="beat"><h2>A mask marks a spot on one slice.</h2><p>Each blue mask has its own number, and so does each slice.</p></div>
+              <div class="beat"><h2>Swap two. Every pixel still matches.</h2><p>A test that only compares pixels would say all good.</p></div>
+              <div class="beat"><h2>ScanFuzz checks the link.</h2><p>It reads which slice each mask points to, and flags the ones that moved.</p></div>
+            </div>
+            <div class="panel">
+              <dl>
+                <div><dt>Pixels</dt><dd id="pixels">All match</dd></div>
+                <div><dt>Links</dt><dd id="links">Not checked yet</dd></div>
+              </dl>
+              <div class="play">
+                <p id="hint">Your turn. Pick two slices to swap.</p>
+                <div class="keys" role="group" aria-labelledby="hint">
+                  <button class="key" type="button" aria-pressed="false">1</button><button class="key" type="button" aria-pressed="false">2</button><button class="key" type="button" aria-pressed="false">3</button><button class="key" type="button" aria-pressed="false">4</button><button class="key" type="button" aria-pressed="false">5</button>
+                  <button class="fix" type="button" id="reset">Fix all</button>
+                </div>
+                <p class="quiet" id="said" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" id="proof">
+        <div class="rows">
+          <article>
+            <h2 data-rise>Merged into ITK</h2>
+            <p>ITK is an open toolkit for medical imaging. It read mask pixels as 255 where another reader gave 1. My fix lets developers ask for 1. It was merged in November 2026.</p>
+            <a href="https://github.com/InsightSoftwareConsortium/ITK/pull/7175">See the change</a>
+          </article>
+          <article>
+            <h2 data-rise>Tried on a real archive</h2>
+            <p>On my own computer, I sent three slices and one mask file into Dicoogle 3.6.0. All four came back the same, and every mask still pointed to its own slice.</p>
+            <a href="https://github.com/ayaanrustagi/ITK/tree/scanfuzz-synthetic-fixtures/ScanFuzz-fixtures/dicoogle">See the test</a>
+          </article>
+          <article>
+            <h2 data-rise>Seven checks, every change</h2>
+            <p>Three have to pass. Four have to fail, because a test that can't fail is useless.</p>
+            <a href="https://github.com/ayaanrustagi/ScanFuzz/actions">See the runs</a>
+          </article>
+        </div>
+        <div class="side"><div class="dock dock-wheel" data-dock="wheel"></div></div>
+      </section>
+
+      <section class="run" id="run">
+        <div class="run-words">
+          <h2 class="huge" data-rise>Run it.</h2>
+          <div class="slab">
+            <div class="slab-top"><span>Python 3.12 or newer</span><button type="button" id="copy">Copy</button></div>
+            <pre id="cmds"><code class="cmd">python -m pip install https://github.com/ayaanrustagi/ScanFuzz/archive/refs/tags/v0.1.0.zip</code><code class="cmd">scanfuzz demo</code><samp>{"action": "demo", "passed": true, "detail": "Loopback and disk checks passed. Swapped references detected."}</samp></pre>
+          </div>
+          <p class="after"><a href="https://github.com/ayaanrustagi/ScanFuzz#check-an-archive-export">Test your own archive</a> with the same four files.</p>
+          <p class="limits">ScanFuzz checks four made-up test files. It is not for patient scans, and a pass doesn't prove an archive is safe for a hospital.</p>
+        </div>
+        <div class="dock dock-run" data-dock="run"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by <a href="https://www.ayaanrustagi.com/">Ayaan Rustagi</a> with AI help. <a href="https://github.com/ayaanrustagi/ScanFuzz/issues">Report a problem</a></p>
+      <p>Brain shape adapted from <a href="https://commons.wikimedia.org/wiki/File:Brain_AS.stl">Brain AS by AgnieszkaStarostecka</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The inside is drawn by code. It is nobody's scan.</p>
+    </footer>
+  </body>
+</html>
