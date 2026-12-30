@@ -62,16 +62,22 @@ The code is in [`tests/test_scanfuzz.py`](tests/test_scanfuzz.py), and [every ru
 
 ## Run it
 
-You need Python 3.12 or newer. You don't need an archive, a login or patient data.
+You need Python 3.12 or newer. You don't need an archive, a login or patient data. The first two lines make a fresh environment, so your other Python packages stay as they are.
 
 ```sh
-python -m pip install https://github.com/ayaanrustagi/ScanFuzz/archive/refs/tags/v0.1.0.zip
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install https://github.com/ayaanrustagi/ScanFuzz/archive/refs/heads/main.zip
 scanfuzz demo
 ```
+
+The last command prints:
 
 ```json
 {"action": "demo", "passed": true, "detail": "Loopback and disk checks passed. Swapped references detected."}
 ```
+
+If the install ends with `No matching distribution found for dicomweb-client`, your Python is too old. Check it with `python3 --version`.
 
 ### Check an archive export
 
