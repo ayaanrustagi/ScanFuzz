@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The install steps now make a virtual environment and install the current code. They used to install `v0.1.0`, which prints a long NumPy message when a pixel differs.
 - Added the MIT license, a security policy and citation details.
 - Added `evaluation/`, the earlier test files and scripts, with their original history.
 - Rebuilt the website. Its source is now in `site-src/`.

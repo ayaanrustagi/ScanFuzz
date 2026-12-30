@@ -103,7 +103,7 @@
           <h2 class="huge" data-rise>Run it.</h2>
           <div class="slab">
             <div class="slab-top"><span>Python 3.12 or newer</span><button type="button" id="copy">Copy</button></div>
-            <pre id="cmds"><code class="cmd">python -m pip install https://github.com/ayaanrustagi/ScanFuzz/archive/refs/tags/v0.1.0.zip</code><code class="cmd">scanfuzz demo</code><samp>{"action": "demo", "passed": true, "detail": "Loopback and disk checks passed. Swapped references detected."}</samp></pre>
+            <pre id="cmds"><code class="cmd">python3 -m venv .venv</code><code class="cmd">source .venv/bin/activate</code><code class="cmd">python -m pip install https://github.com/ayaanrustagi/ScanFuzz/archive/refs/heads/main.zip</code><code class="cmd">scanfuzz demo</code><samp>{"action": "demo", "passed": true, "detail": "Loopback and disk checks passed. Swapped references detected."}</samp></pre>
           </div>
           <p class="after"><a href="https://github.com/ayaanrustagi/ScanFuzz#check-an-archive-export">Test your own archive</a> with the same four files.</p>
           <p class="limits">ScanFuzz checks four made-up test files. It is not for patient scans, and a pass doesn't prove an archive is safe for a hospital.</p>

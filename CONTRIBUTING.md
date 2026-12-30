@@ -7,7 +7,7 @@ Thanks for helping. Please keep patient files, identifiers, passwords and privat
 You need Python 3.12 or newer, in a fresh environment.
 
 ```sh
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 python -m unittest discover -s tests -v
